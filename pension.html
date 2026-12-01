@@ -79,6 +79,9 @@
     .stats > .sv-box{display:flex;flex-direction:column}
     .stats > .sv-box > .sv-scroll{flex:1 1 auto;display:flex;flex-direction:column}
     .stats > .sv-box > .sv-scroll > .sv-tbl{flex:1 1 auto;height:100%}
+    /* 반대로 DB·DC 표가 더 높아지는 폭(폴더블 펼침·태블릿)에서는 기준금리·물가 행이 늘어나 아래 줄을 맞춤 */
+    .stats > .sv-col > .sv-row2{flex:1 1 auto}
+    .sv-row2 > .cpi-box{justify-content:space-between}
   }
   .cpi-box{display:flex;flex-direction:column;padding:6px 13px}
   .cpi-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
