@@ -73,6 +73,13 @@
   .stats > .sv-box, .stats > .sv-col{flex:1 1 0;min-width:0}
   .sv-col{display:flex;flex-direction:column;gap:8px}
   .sv-box{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:11px 13px}
+  /* 웹: DB·DC/IRP 최고금리 박스를 오른쪽 열(디폴트옵션+기준금리·물가) 높이만큼 늘려 아래 줄을 맞춤 — 행 높이가 균등하게 늘어남 */
+  @media(min-width:641px){
+    .stats{align-items:stretch}
+    .stats > .sv-box{display:flex;flex-direction:column}
+    .stats > .sv-box > .sv-scroll{flex:1 1 auto;display:flex;flex-direction:column}
+    .stats > .sv-box > .sv-scroll > .sv-tbl{flex:1 1 auto;height:100%}
+  }
   .cpi-box{display:flex;flex-direction:column;padding:6px 13px}
   .cpi-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .cpi-mid{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:1px}
