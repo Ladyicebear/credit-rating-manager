@@ -69,8 +69,12 @@
   @media(max-width:1000px) and (min-width:641px){ .toolbar{gap:3px} .toolbar .btn{padding:0 5px;font-size:11px;letter-spacing:-.3px} .toolbar select{font-size:11px;padding:3px 5px} .tb-label{font-size:10px} }
   .spacer{flex:1}
   /* ---------- 제도별 최고금리 요약 ---------- */
-  .stats{display:flex;gap:12px;margin-bottom:14px;flex-wrap:nowrap;align-items:flex-start}
+  .stats{display:flex;gap:12px;margin-bottom:14px;flex-wrap:nowrap;align-items:stretch}   /* 3칸 아래 끝선 맞춤 */
   .stats > .sv-box, .stats > .sv-col{flex:1 1 0;min-width:0}
+  .stats > .sv-box{display:flex;flex-direction:column}
+  .stats > .sv-box > .sv-scroll{flex:1 1 auto;display:flex;flex-direction:column}   /* 표가 카드 높이만큼 늘어남 */
+  .stats > .sv-box > .sv-scroll > .sv-tbl{flex:1 1 auto;height:100%}
+  .sv-col > .sv-row2{flex:1 1 auto}   /* 오른쪽 칸이 짧을 땐 기준금리·물가 박스가 남는 높이 채움 */
   .sv-col{display:flex;flex-direction:column;gap:8px}
   .sv-box{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:11px 13px}
   .cpi-box{display:flex;flex-direction:column;padding:6px 13px}
