@@ -1715,10 +1715,28 @@ def api_notice_post():
 _ISSUE_SUSPENSION_FILE = os.path.join(BASE_DIR, 'data', 'issue_suspension.json')
 
 
+def _suspension_expired(v: dict, ym: str) -> bool:
+    """발행정지기간의 '해당월'(종료일의 달, 종료일이 없으면 시작일의 달)이 지났으면 True.
+    ym = 현재 'YYYY-MM'. 예) 종료일 2026-08-26 → 9월 1일부터 만료."""
+    d = (v.get('end') or v.get('start') or '')[:7]
+    return bool(d) and d < ym
+
+
+def _prune_issue_suspension(m: dict):
+    """해당월이 지난 기관 항목을 제거한 맵과, 제거 여부를 반환."""
+    ym = datetime.now().strftime('%Y-%m')
+    kept = {k: v for k, v in m.items()
+            if isinstance(v, dict) and not _suspension_expired(v, ym)}
+    return kept, len(kept) != len(m)
+
+
 @app.route('/api/issue_suspension', methods=['GET'])
 def api_issue_suspension_get():
-    """기관별 발행정지기간 반환(로그인한 모든 사용자)."""
-    return jsonify(_load_json_file(_ISSUE_SUSPENSION_FILE))
+    """기관별 발행정지기간 반환(로그인한 모든 사용자). 해당월이 지난 정보는 자동 삭제."""
+    m, changed = _prune_issue_suspension(_load_json_file(_ISSUE_SUSPENSION_FILE))
+    if changed:
+        _save_json_file(_ISSUE_SUSPENSION_FILE, m)
+    return jsonify(m)
 
 
 @app.route('/api/issue_suspension', methods=['POST'])
@@ -1735,6 +1753,7 @@ def api_issue_suspension_post():
             e = str(v.get('end', ''))[:10]
             if s or e:                       # 둘 다 비면 미저장(=해제)
                 clean[str(org)[:100]] = {'start': s, 'end': e}
+    clean, _ = _prune_issue_suspension(clean)   # 이미 지난 달 기간은 저장하지 않음
     _save_json_file(_ISSUE_SUSPENSION_FILE, clean)
     return jsonify({'success': True, 'count': len(clean)})
 
